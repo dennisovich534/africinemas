@@ -37,6 +37,7 @@ glob JOBS: str = "job-ran",
          "settle_bill_payments": "Settling invoice payments",
          "issue_statements": "Monthly statements",
          "delete_due_files": "Deleting old verification files",
+         "match_door_let_ins": "Matching door let-ins to payments",
          "delete_due_accounts": "Deleting customer accounts",
          "write_setup_links": "The setup file",
          "check_jobs": "Checking the jobs"

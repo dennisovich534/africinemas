@@ -137,6 +137,8 @@ glob:pub ACTIONS: list[tuple[str, str]] = [
          ("door_list.downloaded", "Door list downloaded"),
          ("door_grant.issued", "Device allowed to scan offline"),
          ("door_grant.revoked", "Device stopped from scanning offline"),
+         ("door_scan.exception", "Door exception found"),
+         ("door_exception.handled", "Door exception handled"),
          ("shift.started", "Shift started"),
          ("shift.ended", "Shift ended"),
          ("staff.invited", "Staff invited"),
