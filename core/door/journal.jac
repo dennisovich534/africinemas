@@ -44,8 +44,22 @@ glob SCANS: str = "door-scan",
      AFTER_REFUND: str = "admitted_after_refund",
      AFTER_REVOCATION: str = "admitted_after_revocation",
      LET_IN_PENDING: str = "let_in_pending",
+     # Part 5: a let-in matched to a payment (§11.3), and the ones a manager looks at.
+     LET_IN_MATCHED: str = "let_in_matched",
+     OVER_ADMITTED: str = "over_admitted",
+     LET_IN_REFUND: str = "let_in_refund_pending",
+     UNMATCHED: str = "unmatched_let_in",
      REJECTED: str = "rejected",
-     EXCEPTIONS: list[str] = [DOUBLE_ENTRY, AFTER_REFUND, AFTER_REVOCATION];
+     EXCEPTIONS: list[str] = [DOUBLE_ENTRY, AFTER_REFUND, AFTER_REVOCATION],
+     # What the Door exceptions list shows (§11.4): the above, and let-ins that need a look.
+     LISTED: list[str] = [
+         DOUBLE_ENTRY,
+         AFTER_REFUND,
+         AFTER_REVOCATION,
+         OVER_ADMITTED,
+         LET_IN_REFUND,
+         UNMATCHED
+     ];
 
 node DoorScan {
     # One door event (§8.2, §12). kind: "scan" or "let_in" (§10). decision: the
@@ -76,7 +90,10 @@ node DoorScan {
         outcome: str = "",
         outcome_code: str = "",
         detail: str = "",
-        answer_json: str = "";
+        answer_json: str = "",
+        handled_at: str = "",
+        handled_by: str = "",
+        handled_note: str = "";
 }
 
 def valid_scan_id(scan_id: str) -> bool {

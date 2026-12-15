@@ -65,6 +65,7 @@ glob NAV_ICONS: dict[str, any] = {  # jac:ignore[W1037]
          "box-office": Ticket02Icon,
          "scanner": QrCode01Icon,
          "door-lists": CheckListIcon,
+         "door-exceptions": CheckListIcon,
          "snack-counter": PackageDeliveredIcon,
          "staff": UserGroupIcon,
          "audit": FileSearchIcon,

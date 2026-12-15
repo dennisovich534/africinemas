@@ -146,6 +146,11 @@ import from core.door.pack {
     door_pack_changes  # jac:ignore[W2037]
 }
 import from core.door.uploads { upload_door_scans }  # jac:ignore[W2037]
+import from core.door.exceptions {
+    door_exceptions,  # jac:ignore[W2037]
+    handle_door_exception,  # jac:ignore[W2037]
+    match_door_let_ins  # jac:ignore[W2037]
+}
 # Selling at the box office: cash or M-Pesa at the counter (P6.5).
 import from core.booking.counter_api {
     counter_showtimes,  # jac:ignore[W2037]

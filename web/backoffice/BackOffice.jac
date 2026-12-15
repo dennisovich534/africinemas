@@ -49,6 +49,7 @@ import from .VenuesSection { VenuesSection }
 import from .ScreeningsSection { ScreeningsSection }
 import from .ScannerSection { ScannerSection }
 import from .DoorListsSection { DoorListsSection }
+import from .DoorExceptionsSection { DoorExceptionsSection }
 import from .SetupGuide { SetupGuide }
 import from .BoxOfficeSection { BoxOfficeSection }
 import from .PricesSection { PricesSection }
@@ -463,6 +464,8 @@ def:pub BackOffice -> JsxElement {
         />;
     } elif section == "door-lists" {
         content = <DoorListsSection slug={slug} shift_open={shift_open}/>;
+    } elif section == "door-exceptions" {
+        content = <DoorExceptionsSection slug={slug} shift_open={shift_open}/>;
     } elif section == "snack-counter" {
         content = <SnackCounterSection slug={slug} shift_open={shift_open}/>;
     } elif section == "snacks" and item == "import" {

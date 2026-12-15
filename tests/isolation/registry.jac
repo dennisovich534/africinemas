@@ -1154,6 +1154,17 @@ glob REGISTRY: dict[str, dict[str, any]] = {  # jac:ignore[W1037]
                  "entries": []
              }
          },
+         # Door exceptions (17.2b part 5). Handling one audits itself.
+         "door_exceptions": {
+             "scope": "tenant",
+             "audit": "",
+             "probe": {"tenant": "{tenant}", "venue_id": "", "open_only": True}
+         },
+         "handle_door_exception": {
+             "scope": "tenant",
+             "audit": "door_exception.handled",
+             "probe": {"tenant": "{tenant}", "exception_id": "x", "note": "Handled"}
+         },
          "counter_showtimes": {
              "scope": "tenant",
              "audit": "",

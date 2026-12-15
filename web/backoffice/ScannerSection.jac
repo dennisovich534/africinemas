@@ -112,7 +112,7 @@ def:pub describe(answer: dict[str, any], tz: str) -> dict[str, str] {  # jac:ign
     return {"kind": "refuse", "title": title, "detail": detail};
 }
 
-def ResultCard(result: dict[str, str]) -> JsxElement {
+def:pub ResultCard(result: dict[str, str]) -> JsxElement {
     admit: bool = result["kind"] == "admit";
     return
         <div

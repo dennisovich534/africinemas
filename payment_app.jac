@@ -79,6 +79,11 @@ import from core.door.pack {
     door_pack_changes  # jac:ignore[W2037]
 }
 import from core.door.uploads { upload_door_scans }  # jac:ignore[W2037]
+import from core.door.exceptions {
+    door_exceptions,  # jac:ignore[W2037]
+    handle_door_exception,  # jac:ignore[W2037]
+    match_door_let_ins  # jac:ignore[W2037]
+}
 import from core.booking.ticket_delivery {
     tickets_by_link,  # jac:ignore[W2037]
     resend_tickets,  # jac:ignore[W2037]
@@ -173,10 +178,16 @@ import from core.support.requests {
 import from core.support.mail { send_support_due }
 import from core.platform.review_api { send_decisions_due }
 import from core.tenancy.retention { retention_due }
+import from core.door.exceptions { reconcile_let_ins }
 import from core.catalog.models { Venue }
 import from core.clock { now as clock_now }
 import from core.tenancy.state { TenantState }
 import from core.tenancy.principal { flush_now }
+
+def:pub t_reconcile_door(hours_ahead: str) -> int {
+    # Runs the door let-in matching as of `hours_ahead` hours from now (17.2b part 5).
+    return reconcile_let_ins(clock_now() + timedelta(hours=int(hours_ahead)));
+}
 
 def:pub t_retention(days_ahead: str) -> dict[str, int] {
     # Runs the retention job as of `days_ahead` days from now (P14.5b).

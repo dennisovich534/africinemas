@@ -476,6 +476,8 @@ With entries still in the journal, signing out asks first. If the member signs o
 | 6 | Data inventory changes: privacy policy, cookie notice, retention jobs (§16) | S |
 | 7 | Tests (§20), runbook, training notes | M |
 
+**Built so far:** S1, parts 1 and 2 (server), and parts 3 to 5 (2026-12-15): `web/door/doorstore.jac` (IndexedDB stores, the §9.4 decision, atomic scans, changes applied with the cursor in one transaction, the clock), `web/door/doorsync.jac` (grant, pack, changes, upload, connection-failure rules), `web/door/DoorApp.jac` (readiness, banners, showtime choice, scanning, let in anyway), `core/door/exceptions.jac` (matching let-ins to payments, the 48-hour unmatched job, the Door exceptions list and handling) and the back office's Door exceptions page. Exceptions are `DoorScan` records with `handled_*` fields, not a separate `DoorException` record. Not done: part 6 (privacy policy and cookie notice wording, retention of journal records), part 7 (the rehearsal on real phones, the runbook), the Overview count and the manager email of §11.4, and signing out with entries waiting (§14.4).
+
 Each part is a PR behind the per-cinema **Offline scanning** setting, so it can be switched off without a deploy. A switch-off can't reach devices already offline; their grants expire on their own (§6.1).
 
 ## 20. Testing

@@ -31,6 +31,8 @@ glob SUFFIX: str = ".africinemas.co.ke",
          # Every paid ticket, for when the scanner can't reach us (P17.2): who scans or
          # sells.
          ("door-lists", "Door lists", "tickets.scan|bookings.create"),
+         # What the offline scanner couldn't settle (17.2b): double entries, let-ins.
+         ("door-exceptions", "Door exceptions", "tickets.invalidate"),
          # Handing over snacks bought with tickets, by their pickup code (P12.9).
          ("snack-counter", "Snack counter", "concessions.collect"),
          ("staff", "Staff", "employees.read"),
