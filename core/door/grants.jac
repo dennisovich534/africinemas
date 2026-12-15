@@ -133,7 +133,7 @@ def door_scope(tenant: str) -> TenantScope {
     if not scope.tenant.offline_scanning {
         raise Refused(
             "offline_scanning_off",
-            "Offline scanning is off at this cinema. A manager can turn it on in Settings."
+            "Offline scanning is off at this cinema. A manager can turn it on in Door exceptions."
         );
     }
     return scope;
@@ -378,4 +378,39 @@ def:protect revoke_door_device(tenant: str, device_id: str) -> dict[str, any] { 
         device_id,
         lambda -> any { return _do_revoke(tenant, device_id); }  # jac:ignore[W1037]
     );
+}
+
+def _devices(tenant: str) -> dict[str, any] {  # jac:ignore[W1037]
+    # The cinema's scanning phones, newest first, and whether offline scanning is on.
+    scope = scoped(tenant, REVOKE);
+    me = node_id(root);
+    act_as(scope.tenant.principal_root_id);
+    try {
+        found = list([scope.tenant-->[?:DoorDevice]]);
+    } finally {
+        restore(me);
+    }
+    rows = [
+        {
+            "device_id": d.device_id,
+            "name": d.name,
+            "last_seen_at": d.last_seen_at,
+            "revoked": bool(d.revoked_at)
+        }
+        for d in sorted(
+            found,
+            key=lambda (d: DoorDevice) -> str { return d.created_at; },
+            reverse=True
+        )
+    ];
+    return {
+        "ok": True,
+        "offline_scanning": scope.tenant.offline_scanning,
+        "devices": rows
+    };
+}
+
+def:protect door_devices(tenant: str) -> dict[str, any] {  # jac:ignore[W1037]
+    # The Door devices panel: the offline-scanning switch and each phone (§6.3).
+    return answer(lambda -> any { return _devices(tenant); });  # jac:ignore[W1037]
 }

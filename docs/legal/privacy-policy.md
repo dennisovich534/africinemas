@@ -46,6 +46,7 @@ of the Data Protection Act.
 | Your role, venue, invitations, and when your shifts start and end | To give you only the access your job needs, and to end access when you sign out | Legitimate interests: security of the cinema's sales |
 | What you do in the back office (the audit log: who changed what, when) | So the cinema can see who did what, and to investigate problems and fraud | Legitimate interests |
 | Email confirmation codes and links | To check the email is yours | Legitimate interests (security) |
+| What you do at the door scanner: each scan (the time, the showtime, the ticket, the device you used and what the answer was), and, when you let someone in without a working ticket check, the number of people and the **M-Pesa code** they showed. The scanner's device is named by you (for example "Door 1"); the device's copy of the day's tickets holds scrambled ticket codes, not customers' details | To admit customers when the internet is down, to find double entries and unpaid admissions afterwards, and to show managers what happened at the door | Legitimate interests: the cinema's security of sales and admission |
 
 ### 3.2 Verifying a cinema
 
@@ -166,6 +167,7 @@ it. Our retention schedule, reviewed every [12] months:
 | Support screenshots | **90 days after the request is closed** | To follow up |
 | Support messages | [2 years after the request is closed] | To learn from repeated problems |
 | Staff and owner accounts | While the account is in use; [12 months] after it's removed from every cinema | So people can be invited back, and for investigations |
+| Door scans and door exceptions (who scanned, which device, the M-Pesa codes of people let in anyway) | **1 year** after the scan | To follow up double entries and unpaid admissions, and to answer disputes about admission |
 | Audit log | [6 years] | Claims on a contract can be brought within six years (Limitation of Actions Act) |
 | Billing: statements, invoices, payments | [6 years]; at least 5 years | Tax law (Tax Procedures Act, s.23) |
 | Order and payment records (for the cinema) | As the cinema instructs, and at least 5 years | Tax law |

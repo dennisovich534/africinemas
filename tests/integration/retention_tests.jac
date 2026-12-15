@@ -55,11 +55,22 @@ test "ID photos and screenshots go after 90 days, business documents a year afte
         )["ok"];
         # Verified, it says so in listings too (once it has showtimes on sale).
         assert app.call("kim", "my_access", {"tenant": "kims"})["verified_at"];
-        nothing = {"id_photos": 0, "business_documents": 0, "screenshots": 0};
+        nothing = {
+            "id_photos": 0,
+            "business_documents": 0,
+            "screenshots": 0,
+            "door_scans": 0
+        };
         assert app.call("owner", "t_retention", {"days_ahead": "10"}) == nothing;
         assert _file(app, "id_front") == "";
         due = app.call("owner", "t_retention", {"days_ahead": "91"});
-        assert due == {"id_photos": 2, "business_documents": 0, "screenshots": 1} , due;
+        assert due
+            == {
+                "id_photos": 2,
+                "business_documents": 0,
+                "screenshots": 1,
+                "door_scans": 0
+            } , due;
         for item in ["id_front", "id_back"] {
             assert _file(app, item) == "no_file" , item;
         }
@@ -82,7 +93,12 @@ test "ID photos and screenshots go after 90 days, business documents a year afte
         assert app.call("owner", "t_retention", {"days_ahead": "300"}) == nothing;
         late = app.call("owner", "t_retention", {"days_ahead": "366"});
         assert late
-            == {"id_photos": 0, "business_documents": 3, "screenshots": 0} , late;
+            == {
+                "id_photos": 0,
+                "business_documents": 3,
+                "screenshots": 0,
+                "door_scans": 0
+            } , late;
         assert app.call("owner", "t_retention", {"days_ahead": "400"}) == nothing;
     } finally {
         close_app(app);

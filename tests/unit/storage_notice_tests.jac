@@ -37,7 +37,9 @@ def storage_keys -> dict[str, str] {
             with open(path, encoding="utf-8") as f {
                 text = f.read();
             }
-            if "localStorage" not in text and "sessionStorage" not in text {
+            if "localStorage" not in text
+                and "sessionStorage" not in text
+                and "indexedDB" not in text {
                 continue;
             }
             for key in re.findall(LITERAL, text) {
