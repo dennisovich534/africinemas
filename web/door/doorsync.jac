@@ -136,7 +136,7 @@ async def _renew(slug: str, mine: dict[str, any]) -> dict[str, any] {  # jac:ign
 
 async def _fetch_pack(
     slug: str,
-    mine: dict[str, any],
+    mine: dict[str, any],  # jac:ignore[W1037]
     grant: dict[str, any]  # jac:ignore[W1037]
 ) -> dict[str, any] {  # jac:ignore[W1037]
     sent: float = now_ms();

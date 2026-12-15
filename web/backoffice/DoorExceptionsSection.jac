@@ -156,8 +156,8 @@ def:pub DoorExceptionsSection(slug: str, shift_open: bool = True) -> JsxElement 
             {found is not None
                 and <ul className="flex flex-col gap-3">
                     {[
-                        <Row key={x["id"]} item={x} slug={slug} changed={load}/>
-                        for x in found["exceptions"]
+                        <Row key={x["id"]} item={x} slug={slug} changed={load}/>  # jac:ignore[W1051]
+                        for x in found["exceptions"]  # jac:ignore[W1051]
                     ]}  # jac:ignore[W1051]
                 </ul>}
         </section>;

@@ -276,7 +276,7 @@ def LetIn(
                 value={mpesa}
                 autoComplete="off"
                 className="min-h-11"
-                onChange={lambda (e: any) {
+                onChange={lambda (e: any) {  # jac:ignore[W1037]
                     set_mpesa(e.target.value);
                     set_asking(0);
                 }}  # jac:ignore[W1037]
@@ -443,6 +443,8 @@ def:pub DoorApp -> JsxElement {
     );
     state: any = round["state"] if round else "";  # jac:ignore[W1037,W1051]
     offline: bool = (not online) or state == "offline";
+    flagged: any = round["exceptions"] if round else 0;  # jac:ignore[W1037,W1051]
+    upload_note: str = f"Uploaded. {flagged} door exceptions for your manager.";
 
     async def check(text: str, from_camera: bool) {
         found = text.strip();
@@ -568,12 +570,7 @@ def:pub DoorApp -> JsxElement {
                     and <Banner note={f"Back online: uploading {pending} scans…"}/>}
                 {round
                     and round["exceptions"] > 0  # jac:ignore[W1051]
-                    and <Banner
-                        tone="warn"
-                        note={f"Uploaded. {round[
-                            'exceptions'
-                        ]} door exceptions for your manager."}  # jac:ignore[W1051]
-                    />}
+                    and <Banner tone="warn" note={upload_note}/>}
                 {pending > 0
                     and offline
                     and <p className="text-sm" data-testid="door-pending">

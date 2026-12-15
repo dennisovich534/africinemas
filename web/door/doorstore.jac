@@ -269,7 +269,7 @@ async def:pub save_pack(pack: dict[str, any], applied_ms: float) {  # jac:ignore
 }
 
 async def:pub save_changes(
-    changes: dict[str, any],
+    changes: dict[str, any],  # jac:ignore[W1037]
     applied_ms: float  # jac:ignore[W1037]
 ) {
     # A page of changes and the new cursor in ONE transaction (R8). A record applies
@@ -612,7 +612,7 @@ async def:pub let_in_anyway(
 async def:pub earlier_let_ins(mpesa_code: str) -> int {
     # People already let in on this M-Pesa code on this device (§10's group question).
     d: any = await db();  # jac:ignore[W1037]
-    everything: any = await req(
+    everything: any = await req(  # jac:ignore[W1037]
         d.transaction(JOURNAL, "readonly").objectStore(JOURNAL).getAll()
     );  # jac:ignore[W1037]
     code = mpesa_code.strip().upper();
@@ -629,7 +629,7 @@ async def:pub earlier_let_ins(mpesa_code: str) -> int {
 
 async def:pub journal_pending(limit: int) -> list[any] {  # jac:ignore[W1037]
     d: any = await db();  # jac:ignore[W1037]
-    everything: any = await req(
+    everything: any = await req(  # jac:ignore[W1037]
         d.transaction(JOURNAL, "readonly").objectStore(JOURNAL).getAll(None, limit)
     );  # jac:ignore[W1037]
     return list(everything);
