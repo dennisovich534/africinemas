@@ -186,6 +186,7 @@ test "an owner signs up, creates a cinema and lands on its back-office" {
                     "Snacks & glasses",
                     "Scanner",
                     "Door lists",
+                    "Door exceptions",
                     "Snack counter",
                     "Staff",
                     "Audit log",
