@@ -207,3 +207,42 @@ test "a let-in nothing matches is unmatched after 48 hours, and a manager handle
         _close(app);
     }
 }
+
+test "door journal records are deleted a year after we received them" {
+    (app, screening, _, receipt) = _door();
+    try {
+        door = _grant(app);
+        _let_in(app, door, screening, "scan-0901-aaaa", receipt, 1);
+        early = app.call("owner", "t_retention", {"days_ahead": "300"});
+        assert early["door_scans"] == 0 , early;
+        late = app.call("owner", "t_retention", {"days_ahead": "366"});
+        assert late["door_scans"] == 1 , late;
+        assert app.call("owner", "t_retention", {"days_ahead": "400"})["door_scans"]
+            == 0;
+        assert _listed(app, "owner", False) == [];
+    } finally {
+        _close(app);
+    }
+}
+
+test "managers see the scanning phones and stop one; the usher can't" {
+    (app, screening, _, _) = _door();
+    try {
+        _grant(app);
+        got = app.call("owner", "door_devices", {"tenant": "nova"});
+        assert got["ok"] and got["offline_scanning"] , got;
+        assert [d["device_id"] for d in got["devices"]] == [PHONE] , got;
+        assert not got["devices"][0]["revoked"];
+        # An usher can't see or stop phones.
+        denied = app.call("usher", "door_devices", {"tenant": "nova"});
+        assert not denied["ok"] , denied;
+        stopped = app.call(
+            "owner", "revoke_door_device", {"tenant": "nova", "device_id": PHONE}
+        );
+        assert stopped["ok"] , stopped;
+        again = app.call("owner", "door_devices", {"tenant": "nova"});
+        assert again["devices"][0]["revoked"] , again;
+    } finally {
+        _close(app);
+    }
+}

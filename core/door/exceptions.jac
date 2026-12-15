@@ -16,6 +16,7 @@ keeping the money as the admission and refunding it.
   audited as door_exception.handled.
 """
 
+import from jaclang { JacRuntime as Jac }
 import from datetime { datetime, timedelta }
 import from core.clock { now }
 import from core.claims { claim, holder, claims_in }
@@ -161,6 +162,29 @@ def _scans_of(cinema: Tenant) -> list[DoorScan] {
         restore(me);
     }
     return found;
+}
+
+def drop_old_door_scans(cinema: Tenant, received_before: str) -> int {
+    # The retention rule (spec §16): door journal records are kept one year after we
+    # received them, handled or not. How many were deleted. Idempotent.
+    gone = 0;
+    me = node_id(root);
+    act_as(cinema.principal_root_id);
+    try {
+        for scan in _scans_of(cinema) {
+            if (scan.received_at or scan.event_at)
+                and (scan.received_at or scan.event_at) < received_before {
+                Jac.destroy([scan]);
+                gone += 1;
+            }
+        }
+        if gone > 0 {
+            commit_now();
+        }
+    } finally {
+        restore(me);
+    }
+    return gone;
 }
 
 def reconcile_cinema(cinema: Tenant, at: datetime) -> int {

@@ -1160,6 +1160,11 @@ glob REGISTRY: dict[str, dict[str, any]] = {  # jac:ignore[W1037]
              "audit": "",
              "probe": {"tenant": "{tenant}", "venue_id": "", "open_only": True}
          },
+         "door_devices": {
+             "scope": "tenant",
+             "audit": "",
+             "probe": {"tenant": "{tenant}"}
+         },
          "handle_door_exception": {
              "scope": "tenant",
              "audit": "door_exception.handled",

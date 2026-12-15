@@ -37,6 +37,12 @@ has its own: a cinema's storefront can't read another's, or the back office's.
 | `africinemas:venue:<cinema>` | The **venue you chose** at a cinema with several, so you don't choose again | Storefronts | Convenience: legitimate interests. Doesn't identify you |
 | `africinemas:setup-guide-hidden:<cinema>` | Whether you **hid the setup guide** in the back office | Back office | Convenience. Doesn't identify you |
 
+### The scanner's device storage (staff only, until you sign out or clear it)
+
+| Name | What it's for | Where | Why it's needed |
+|---|---|---|---|
+| `africinemas-door` (the browser's database storage, IndexedDB) | The **door scanner's offline copy**, kept only on a device a cinema's staff member set up for scanning: the device's name, its permission to scan offline, a list of the day's tickets (as scrambled codes, never customers' names or details), and the scans and let-ins waiting to be sent. Scans are removed from the device once we've received them; the copy is replaced or deleted when it expires, the permission is withdrawn, or the member signs out | Door scanner (cinema staff only) | The scanner can't check tickets when the cinema's internet is down without it. Legitimate interests: letting the cinema admit its customers |
+
 ### Session storage (only while the tab is open)
 
 | Name | What it's for | Where | Why it's needed |
